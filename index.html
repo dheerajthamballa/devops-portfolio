@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dheeraj Thamballa - Cybersecurity Professional</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://cdn.tailwindcss.com/3.4.17" rel="stylesheet">
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Fira Sans', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+            color: #ffffff;
+            position: relative;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow-auto;
+            position: relative;
+        }
+
+        /* Animated background gradients */
+        .main-wrapper::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        main, header, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            border-bottom: 3px solid #dc2626;
+            padding: 3rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .name-title {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .name-title h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .name-title p {
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #dc2626;
+            border-color: #dc2626;
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        section.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section:nth-child(1).visible { animation-delay: 0s; }
+        section:nth-child(2).visible { animation-delay: 0.1s; }
+        section:nth-child(3).visible { animation-delay: 0.2s; }
+        section:nth-child(4).visible { animation-delay: 0.3s; }
+        section:nth-child(5).visible { animation-delay: 0.4s; }
+        section:nth-child(6).visible { animation-delay: 0.5s; }
+        section:nth-child(7).visible { animation-delay: 0.6s; }
+
+        .skill-card, .item, .edu-item, .badge {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .skill-card.reveal, .item.reveal, .edu-item.reveal, .badge.reveal {
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card.reveal:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card.reveal:nth-child(2) { animation-delay: 0.2s; }
+        .skill-card.reveal:nth-child(3) { animation-delay: 0.3s; }
+        .skill-card.reveal:nth-child(4) { animation-delay: 0.4s; }
+        .skill-card.reveal:nth-child(5) { animation-delay: 0.5s; }
+
+        .section-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #dc2626;
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Career Objective */
+        .objective-box {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.6) 0%, rgba(42, 42, 42, 0.6) 100%);
+            border-left: 4px solid #dc2626;
+            padding: 1.5rem;
+            border-radius: 4px;
+            line-height: 1.8;
+            margin-top: 1rem;
+            color: #ffffff;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(42, 42, 42, 0.8) 100%);
+            border: 2px solid #dc2626;
+            padding: 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            border-color: #ffffff;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15) 0%, rgba(26, 26, 26, 0.9) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
+        }
+
+        .skill-card h3 {
+            font-family: 'JetBrains Mono', monospace;
+            color: #dc2626;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 0.4rem 0;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .skill-card li:before {
+            content: "▸ ";
+            color: #dc2626;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        /* Experience & Projects */
+        .item {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.6) 0%, rgba(42, 42, 42, 0.6) 100%);
+            border-left: 4px solid #dc2626;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .item:hover {
+            border-left-color: #ffffff;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(42, 42, 42, 0.8) 100%);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .item-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .item-date {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .item-company {
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-description {
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        .item-description ul {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .item-description li {
+            padding: 0.4rem 0;
+            margin-left: 1rem;
+        }
+
+        .item-description li:before {
+            content: "→ ";
+            color: #dc2626;
+            margin-right: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Education & Certifications */
+        .edu-item {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.5) 0%, rgba(42, 42, 42, 0.5) 100%);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            border: 1px solid #dc2626;
+        }
+
+        .edu-title {
+            color: #dc2626;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-subtitle {
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .edu-meta {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Achievement & Publication Badges */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(42, 42, 42, 0.8) 100%);
+            border: 2px solid #dc2626;
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            border-color: #ffffff;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(42, 42, 42, 0.9) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.25);
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+            border-top: 2px solid #dc2626;
+            padding: 2rem;
+            text-align: center;
+            color: #b3b3b3;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #dc2626;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .name-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            header {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="main-wrapper">
+   <!-- Header -->
+   <header>
+    <div class="header-content">
+     <div class="header-top">
+      <div class="name-title">
+       <h1 id="profile-name">DHEERAJ THAMBALLA</h1>
+       <p id="profile-title">Cybersecurity Professional</p>
+      </div>
+      <div class="nav-links">
+       <a href="#about">About</a> <a href="#skills">Skills</a> <a href="#experience">Experience</a> <a href="#projects">Projects</a> <a href="#education">Education</a> <a href="mailto:dheerajthamballa@gmail.com" target="_blank">Contact</a>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main>
+    <!-- About Section -->
+    <section id="about">
+     <h2 class="section-title">▢ ABOUT</h2>
+     <div class="objective-box">
+      <p id="objective-text">Aspiring Cybersecurity Professional with hands-on exposure to OWASP Top 10 vulnerabilities, TryHackMe labs, and network security concepts. Currently working as SAP Ariba Technical Consultant at Accenture with 1 year of professional experience, seeking to transition into a Penetration Testing Analyst role at Deloitte.</p>
+     </div>
+    </section><!-- Skills Section -->
+    <section id="skills">
+     <h2 class="section-title">▢ TECHNICAL SKILLS</h2>
+     <div class="skills-container">
+      <div class="skill-card">
+       <h3>🔐 Security</h3>
+       <ul>
+        <li>OWASP Top 10</li>
+        <li>Penetration Testing (Web, API)</li>
+        <li>MITRE ATT&amp;CK</li>
+       </ul>
+      </div>
+      <div class="skill-card">
+       <h3>🛠️ Tools</h3>
+       <ul>
+        <li>Burp Suite</li>
+        <li>OWASP ZAP</li>
+        <li>Nmap</li>
+        <li>DirBuster</li>
+       </ul>
+      </div>
+      <div class="skill-card">
+       <h3>💻 Programming</h3>
+       <ul>
+        <li>Python</li>
+        <li>C</li>
+       </ul>
+      </div>
+      <div class="skill-card">
+       <h3>🖥️ Operating Systems</h3>
+       <ul>
+        <li>Linux</li>
+        <li>Windows</li>
+       </ul>
+      </div>
+      <div class="skill-card">
+       <h3>📊 Other</h3>
+       <ul>
+        <li>SAP Ariba Procurement (Certified)</li>
+        <li>Network Security</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Experience Section -->
+    <section id="experience">
+     <h2 class="section-title">▢ EXPERIENCE</h2>
+     <div class="item">
+      <div class="item-header">
+       <div>
+        <div class="item-title">
+         SAP Ariba Technical Consultant
+        </div>
+        <div class="item-company">
+         Accenture – India
+        </div>
+       </div>
+       <div class="item-date">
+        Jun 2023 – Present
+       </div>
+      </div>
+      <div class="item-description">
+       <ul>
+        <li>Supported procurement workflows and technical issue resolution in SAP Ariba</li>
+        <li>Collaborated with cross-functional teams ensuring system reliability and performance</li>
+        <li>Developed analytical and problem-solving skills transferable to penetration testing</li>
+       </ul>
+      </div>
+     </div>
+     <div class="item">
+      <div class="item-header">
+       <div>
+        <div class="item-title">
+         Cyber Security Intern
+        </div>
+        <div class="item-company">
+         SkillDzire
+        </div>
+       </div>
+       <div class="item-date">
+        2024 – Present
+       </div>
+      </div>
+      <div class="item-description">
+       <ul>
+        <li>Conducted Evil Twin AP attack simulations for Wi-Fi testing</li>
+        <li>Gained exposure to network security testing methodologies</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Projects Section -->
+    <section id="projects">
+     <h2 class="section-title">▢ PROJECTS</h2>
+     <div class="item">
+      <div class="item-title">
+       TryHackMe Labs – Web Application &amp; Pentesting Practice
+      </div>
+      <div class="item-description">
+       <ul>
+        <li>Performed vulnerability assessments on simulated web applications</li>
+        <li>Practiced exploiting OWASP Top 10 vulnerabilities (SQLi, XSS, CSRF, IDOR)</li>
+        <li>Used tools like Burp Suite, Nmap, OWASP ZAP for scanning and testing</li>
+       </ul>
+      </div>
+     </div>
+     <div class="item">
+      <div class="item-title">
+       Bank Login Page (BDPS Python Internship)
+      </div>
+      <div class="item-description">
+       <ul>
+        <li>Developed a bank login system with account creation, deposits, withdrawals, and balance inquiries</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Education Section -->
+    <section id="education">
+     <h2 class="section-title">▢ EDUCATION &amp; CERTIFICATIONS</h2>
+     <div style="margin-bottom: 2rem;">
+      <h3 style="color: #dc2626; margin-bottom: 1rem; font-weight: 600;">Education</h3>
+      <div class="edu-item">
+       <div class="edu-title">
+        B.Tech in Electronics and Communication Engineering
+       </div>
+       <div class="edu-subtitle">
+        Velagapudi Ramakrishna Siddhartha Engineering College
+       </div>
+       <div class="edu-meta">
+        2020 – 2024 | CGPA: 8.60
+       </div>
+      </div>
+      <div class="edu-item">
+       <div class="edu-title">
+        Intermediate (MPC)
+       </div>
+       <div class="edu-subtitle">
+        Sarada Junior College
+       </div>
+       <div class="edu-meta">
+        2018 – 2020 | CGPA: 9.59
+       </div>
+      </div>
+     </div>
+     <div>
+      <h3 style="color: #dc2626; margin-bottom: 1rem; font-weight: 600;">Certifications</h3>
+      <div class="edu-item">
+       <div class="edu-title">
+        🎓 SAP Ariba Procurement (Certified)
+       </div>
+      </div>
+      <div class="edu-item">
+       <div class="edu-title">
+        🎯 TryHackMe – Web Hacking / Penetration Testing Labs
+       </div>
+       <div class="edu-meta">
+        In progress
+       </div>
+      </div>
+     </div>
+    </section><!-- Achievements & Publications -->
+    <section id="achievements">
+     <h2 class="section-title">▢ ACHIEVEMENTS &amp; PUBLICATIONS</h2>
+     <div style="margin-bottom: 2rem;">
+      <h3 style="color: #dc2626; margin-bottom: 1rem; font-weight: 600;">Awards &amp; Achievements</h3>
+      <div class="achievement-grid">
+       <div class="badge">
+        <div class="badge-icon">
+         🏆
+        </div><strong>Best Design Contest Award</strong><br><small>APCCAS 2023</small>
+       </div>
+       <div class="badge">
+        <div class="badge-icon">
+         🥈
+        </div><strong>2nd Prize</strong><br><small>Project Expo, VR Siddhartha</small>
+       </div>
+       <div class="badge">
+        <div class="badge-icon">
+         🥇
+        </div><strong>Gold Medal</strong><br><small>School Pupil Leader 2017–18</small>
+       </div>
+      </div>
+     </div>
+     <div>
+      <h3 style="color: #dc2626; margin-bottom: 1rem; font-weight: 600;">Publications</h3>
+      <div class="edu-item">
+       <div class="edu-title">
+        📄 Modified Karatsuba Approximate Multiplier for Error-Resilient Applications
+       </div>
+       <div class="edu-meta">
+        ICIIP 2023
+       </div>
+      </div>
+      <div class="edu-item">
+       <div class="edu-title">
+        📄 Hybrid Karatsuba Approximate Multiplier Utilizing a 4x4 Approximate Multiplier
+       </div>
+       <div class="edu-meta">
+        OCIT 2023
+       </div>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section style="text-align: center; margin-top: 3rem;">
+     <h2 class="section-title">▢ GET IN TOUCH</h2>
+     <div style="margin-top: 1.5rem; color: #ffffff;">
+      <p style="margin-bottom: 1rem;"><span style="color: #dc2626; font-weight: 600;">Email:</span> <a href="mailto:dheerajthamballa@gmail.com" style="color: #ffffff; text-decoration: none;">dheerajthamballa@gmail.com</a></p>
+      <p style="margin-bottom: 1rem;"><span style="color: #dc2626; font-weight: 600;">Phone:</span> <a href="tel:+918500545747" style="color: #ffffff; text-decoration: none;">+91 8500545747</a></p>
+      <p style="margin-bottom: 1rem;"><span style="color: #dc2626; font-weight: 600;">Location:</span> Hyderabad, India</p>
+      <div class="social-links">
+       <a href="https://linkedin.com/in/dheerajthamballa" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="https://tryhackme.com/p/dheeraj.thamballa" target="_blank" rel="noopener noreferrer">TryHackMe</a>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer>
+    <p>© 2024 Dheeraj Thamballa. All rights reserved.</p>
+    <p>Passionate about cybersecurity, penetration testing, and building secure systems.</p>
+   </footer>
+  </div>
+  <script>
+        // Initialize Element SDK
+        const defaultConfig = {
+            full_name: 'DHEERAJ THAMBALLA',
+            professional_title: 'Cybersecurity Professional',
+            career_objective: 'Aspiring Cybersecurity Professional with hands-on exposure to OWASP Top 10 vulnerabilities, TryHackMe labs, and network security concepts. Currently working as SAP Ariba Technical Consultant at Accenture with 1 year of professional experience, seeking to transition into a Penetration Testing Analyst role at Deloitte.',
+            email: 'dheerajthamballa@gmail.com',
+            phone: '+91 8500545747',
+            location: 'Hyderabad'
+        };
+
+        let config = { ...defaultConfig };
+
+        const element = {
+            defaultConfig,
+            onConfigChange: async (newConfig) => {
+                config = newConfig;
+                document.getElementById('profile-name').textContent = config.full_name || defaultConfig.full_name;
+                document.getElementById('profile-title').textContent = config.professional_title || defaultConfig.professional_title;
+                document.getElementById('objective-text').textContent = config.career_objective || defaultConfig.career_objective;
+            },
+            mapToCapabilities: (cfg) => ({
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            }),
+            mapToEditPanelValues: (cfg) => new Map([
+                ['full_name', cfg.full_name || defaultConfig.full_name],
+                ['professional_title', cfg.professional_title || defaultConfig.professional_title],
+                ['career_objective', cfg.career_objective || defaultConfig.career_objective],
+                ['email', cfg.email || defaultConfig.email],
+                ['phone', cfg.phone || defaultConfig.phone],
+                ['location', cfg.location || defaultConfig.location]
+            ])
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible', 'reveal');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections and cards
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        document.querySelectorAll('.skill-card, .item, .edu-item, .badge').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cee341254f379de',t:'MTc3MTI1NzA1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
